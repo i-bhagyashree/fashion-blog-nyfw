@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Everyday with Isa — Fashion Blog</title>
+
+  <!-- Material Symbols & Roboto -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Material Web Components (MD3) -->
+  <script type="importmap">{"imports":{"@material/web/":"https://esm.run/@material/web/"}}</script>
+  <script type="module">
+    import '@material/web/button/filled-button.js';
+    import '@material/web/button/outlined-button.js';
+    import '@material/web/button/text-button.js';
+    import '@material/web/button/tonal-button.js';
+    import '@material/web/chips/chip-set.js';
+    import '@material/web/chips/assist-chip.js';
+    import '@material/web/chips/filter-chip.js';
+    import '@material/web/textfield/outlined-text-field.js';
+    import '@material/web/textfield/filled-text-field.js';
+    import '@material/web/fab/fab.js';
+    import '@material/web/iconbutton/icon-button.js';
+    import '@material/web/divider/divider.js';
+    import '@material/web/progress/linear-progress.js';
+    import '@material/web/navigationbar/navigation-bar.js';
+    import '@material/web/navigationbar/navigation-tab.js';
+    import {styles as typescale} from '@material/web/typography/md-typescale-styles.js';
+    document.adoptedStyleSheets.push(typescale.styleSheet);
+  </script>
+
+  <style>
+    /* ── MD3 Color Tokens (Rose/Fashion palette) ── */
+    :root {
+      --md-sys-color-primary:             #8B1A4A;
+      --md-sys-color-on-primary:          #FFFFFF;
+      --md-sys-color-primary-container:   #FFD9E4;
+      --md-sys-color-on-primary-container:#3E0021;
+      --md-sys-color-secondary:           #6E5660;
+      --md-sys-color-on-secondary:        #FFFFFF;
+      --md-sys-color-secondary-container: #F7DADF;
+      --md-sys-color-on-secondary-container:#271620;
+      --md-sys-color-tertiary:            #7C5635;
+      --md-sys-color-on-tertiary:         #FFFFFF;
+      --md-sys-color-tertiary-container:  #FFDCC2;
+      --md-sys-color-on-tertiary-container:#2E1500;
+      --md-sys-color-error:               #BA1A1A;
+      --md-sys-color-background:          #FFF8F9;
+      --md-sys-color-on-background:       #1E1116;
+      --md-sys-color-surface:             #FFF8F9;
+      --md-sys-color-on-surface:          #1E1116;
+      --md-sys-color-surface-variant:     #F3DEE4;
+      --md-sys-color-on-surface-variant:  #524147;
+      --md-sys-color-outline:             #857379;
+      --md-sys-color-outline-variant:     #D6C2C7;
+      --md-sys-color-inverse-surface:     #33282C;
+      --md-sys-color-inverse-on-surface:  #F9EEF1;
+      --md-sys-color-surface-container-lowest:  #FFFFFF;
+      --md-sys-color-surface-container-low:     #FEF0F3;
+      --md-sys-color-surface-container:         #F8E8EC;
+      --md-sys-color-surface-container-high:    #F2E3E6;
+      --md-sys-color-surface-container-highest: #ECDDE0;
+
+      /* MD3 Shape tokens */
+      --md-sys-shape-corner-none:         0px;
+      --md-sys-shape-corner-extra-small:  4px;
+      --md-sys-shape-corner-small:        8px;
+      --md-sys-shape-corner-medium:       12px;
+      --md-sys-shape-corner-large:        16px;
+      --md-sys-shape-corner-extra-large:  28px;
+      --md-sys-shape-corner-full:         50px;
+
+      /* MD3 Elevation shadows */
+      --md-elevation-1: 0 1px 2px rgba(0,0,0,.12), 0 1px 3px 1px rgba(0,0,0,.08);
+      --md-elevation-2: 0 1px 2px rgba(0,0,0,.12), 0 2px 6px 2px rgba(0,0,0,.08);
+      --md-elevation-3: 0 4px 8px 3px rgba(0,0,0,.10), 0 1px 3px rgba(0,0,0,.12);
+      --md-elevation-4: 0 6px 10px 4px rgba(0,0,0,.10), 0 2px 3px rgba(0,0,0,.12);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Roboto', system-ui, sans-serif;
+      background: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-background);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; padding: 0; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle; font-size: 20px;
+    }
+
+    /* ── Layout util ── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Reading progress ── */
+    md-linear-progress {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      --md-linear-progress-track-color: transparent;
+      --md-linear-progress-active-indicator-color: var(--md-sys-color-primary);
+      --md-linear-progress-track-height: 4px;
+      --md-linear-progress-active-indicator-height: 4px;
+    }
+
+    /* ── Top Banner ── */
+    .top-banner {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: .8125rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+
+    /* ── Navigation (MD3 Top App Bar) ── */
+    .app-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--md-sys-color-surface);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-elevation-2);
+      /* MD3 tonal elevation tint at level 2 */
+      background-image: linear-gradient(
+        rgba(139,26,74,.08),
+        rgba(139,26,74,.08)
+      );
+    }
+    .app-bar__inner {
+      display: flex; align-items: center;
+      height: 64px; gap: 8px;
+    }
+    .app-bar__logo {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: 1.375rem; font-style: italic; font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+      flex: 1;
+    }
+    .app-bar__nav {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .nav-link {
+      font-size: .875rem; font-weight: 500; letter-spacing: .00625em;
+      color: var(--md-sys-color-on-surface-variant);
+      padding: 8px 16px; border-radius: var(--md-sys-shape-corner-full);
+      transition: background .2s, color .2s;
+      cursor: pointer;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+      color: var(--md-sys-color-on-surface);
+    }
+    .hamburger-btn { display: none; }
+    .mobile-drawer { display: none; }
+
+    /* ── Hero (MD3 Large Banner) ── */
+    .hero {
+      background: var(--md-sys-color-primary-container);
+      position: relative; overflow: hidden;
+      min-height: 580px; display: flex; align-items: center;
+    }
+    .hero__bg-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover no-repeat;
+      opacity: .25;
+    }
+    .hero__inner {
+      position: relative; padding: 80px 24px;
+      max-width: 1140px; margin: 0 auto; width: 100%;
+    }
+    .hero__eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      padding: 6px 16px; border-radius: var(--md-sys-shape-corner-full);
+      font-size: .75rem; font-weight: 500; letter-spacing: .04em;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero__title {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 600; line-height: 1.1;
+      color: var(--md-sys-color-on-primary-container);
+      max-width: 680px; margin-bottom: 20px;
+    }
+    .hero__subtitle {
+      font-size: 1.0625rem; font-weight: 400;
+      color: var(--md-sys-color-on-surface-variant);
+      max-width: 540px; margin-bottom: 32px;
+    }
+    .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .hero__meta {
+      margin-top: 28px;
+      font-size: .8125rem; color: var(--md-sys-color-on-surface-variant);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero__meta .dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+
+    /* ── Stats Row (MD3 Surface with tonal elevation) ── */
+    .stats-row {
+      background: var(--md-sys-color-secondary-container);
+    }
+    .stats-row__inner {
+      display: flex; justify-content: space-around; flex-wrap: wrap;
+      gap: 8px; padding: 20px 24px; max-width: 1140px; margin: 0 auto;
+    }
+    .stat-item { text-align: center; padding: 8px 16px; }
+    .stat-item__value {
+      font-size: 1.75rem; font-weight: 700;
+      color: var(--md-sys-color-on-secondary-container);
+    }
+    .stat-item__label {
+      font-size: .75rem; font-weight: 500; letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-secondary);
+    }
+
+    /* ── Main layout ── */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 32px;
+      padding: 48px 0 64px;
+    }
+
+    /* ── Article ── */
+    .article__hero-img {
+      width: 100%;
+      aspect-ratio: 16/7;
+      object-fit: cover;
+      border-radius: var(--md-sys-shape-corner-extra-large);
+      margin-bottom: 28px;
+    }
+    .article__chips { margin-bottom: 20px; }
+    .article__title {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 600; line-height: 1.2;
+      color: var(--md-sys-color-on-surface);
+      margin-bottom: 12px;
+    }
+    .article__byline {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .8125rem; color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 28px;
+    }
+    .article__byline .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+
+    /* Body typography (MD3 Body Large) */
+    .article__body p {
+      font-size: 1rem; line-height: 1.75;
+      color: var(--md-sys-color-on-surface);
+      margin-bottom: 20px;
+    }
+    .article__body h2 {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+      margin: 40px 0 12px;
+    }
+
+    /* MD3 Filled Card — Pull Quote */
+    .pull-quote {
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-corner-large);
+      padding: 24px 28px;
+      margin: 28px 0;
+      border-left: 4px solid var(--md-sys-color-primary);
+    }
+    .pull-quote p {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: 1.1875rem; font-style: italic;
+      color: var(--md-sys-color-on-surface) !important;
+      margin: 0 !important; line-height: 1.55 !important;
+    }
+
+    /* MD3 Elevated Card — Tips */
+    .tips-card {
+      background: var(--md-sys-color-surface);
+      border-radius: var(--md-sys-shape-corner-large);
+      box-shadow: var(--md-elevation-1);
+      padding: 24px 24px 20px;
+      margin: 28px 0;
+      /* tonal elevation tint */
+      background-image: linear-gradient(
+        rgba(139,26,74,.05),
+        rgba(139,26,74,.05)
+      );
+    }
+    .tips-card__title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1rem; font-weight: 500;
+      color: var(--md-sys-color-primary);
+      margin-bottom: 16px;
+    }
+    .tips-list { display: flex; flex-direction: column; gap: 12px; }
+    .tips-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: .9375rem;
+      color: var(--md-sys-color-on-surface);
+    }
+    .tips-list li .material-symbols-outlined {
+      color: var(--md-sys-color-primary); flex-shrink: 0; margin-top: 1px;
+      font-size: 18px;
+    }
+
+    /* 2-col image grid */
+    .img-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin: 28px 0;
+    }
+    .img-grid img {
+      border-radius: var(--md-sys-shape-corner-medium);
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    }
+
+    /* Share row */
+    .share-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 20px 0; margin: 32px 0;
+    }
+    .share-label {
+      font-size: .875rem; font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-right: 4px;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    /* MD3 Outlined Card */
+    .md-card {
+      border-radius: var(--md-sys-shape-corner-large);
+      background: var(--md-sys-color-surface);
+      overflow: hidden;
+    }
+    .md-card--elevated {
+      box-shadow: var(--md-elevation-1);
+      background-image: linear-gradient(rgba(139,26,74,.05),rgba(139,26,74,.05));
+    }
+    .md-card--filled {
+      background: var(--md-sys-color-surface-container-high);
+    }
+    .md-card--outlined {
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .card-content { padding: 20px; }
+
+    /* Author card */
+    .author-card { text-align: center; }
+    .author-card__avatar {
+      width: 88px; height: 88px; border-radius: 50%;
+      object-fit: cover; margin: 0 auto 12px;
+      border: 3px solid var(--md-sys-color-primary);
+    }
+    .author-card__name {
+      font-size: 1.125rem; font-weight: 500;
+      color: var(--md-sys-color-on-surface); margin-bottom: 6px;
+    }
+    .author-card__bio {
+      font-size: .875rem; color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 16px;
+    }
+    .author-card__socials { display: flex; justify-content: center; gap: 4px; }
+
+    /* Section heading in sidebar */
+    .sidebar-heading {
+      font-size: .875rem; font-weight: 500; letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-secondary);
+      padding: 0 20px 12px;
+      display: block;
+    }
+
+    /* Related post list item */
+    .related-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 20px;
+    }
+    .related-item + .related-item { border-top: 1px solid var(--md-sys-color-outline-variant); }
+    .related-item__img {
+      width: 72px; height: 72px; border-radius: var(--md-sys-shape-corner-small);
+      object-fit: cover; flex-shrink: 0;
+    }
+    .related-item__title {
+      font-size: .9375rem; font-weight: 500; line-height: 1.4;
+      color: var(--md-sys-color-on-surface); margin-bottom: 4px;
+    }
+    .related-item__date {
+      font-size: .75rem; color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* Newsletter card */
+    .newsletter-card {
+      background: var(--md-sys-color-primary);
+      background-image: linear-gradient(135deg, var(--md-sys-color-primary) 0%, #5C0E30 100%);
+      color: var(--md-sys-color-on-primary);
+    }
+    .newsletter-card .sidebar-heading { color: rgba(255,255,255,.75); padding-left: 0; }
+    .newsletter-card h3 {
+      font-size: 1.25rem; font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .newsletter-card p { font-size: .875rem; opacity: .85; margin-bottom: 20px; }
+    .newsletter-form { display: flex; flex-direction: column; gap: 12px; }
+    .newsletter-form md-outlined-text-field {
+      --md-outlined-text-field-container-color: rgba(255,255,255,.1);
+      --md-outlined-text-field-outline-color: rgba(255,255,255,.4);
+      --md-outlined-text-field-focus-outline-color: rgba(255,255,255,.9);
+      --md-outlined-text-field-input-text-color: #fff;
+      --md-outlined-text-field-label-text-color: rgba(255,255,255,.7);
+    }
+    .newsletter-form md-filled-button {
+      --md-filled-button-container-color: var(--md-sys-color-on-primary);
+      --md-filled-button-label-text-color: var(--md-sys-color-primary);
+      --md-filled-button-hover-container-color: var(--md-sys-color-primary-container);
+      width: 100%;
+    }
+
+    /* Topics chip set */
+    .topics-section { padding: 16px 20px 20px; }
+
+    /* ── More Articles grid ── */
+    .more-section { padding: 56px 0 64px; }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* MD3 Article Card */
+    .article-card {
+      background: var(--md-sys-color-surface);
+      border-radius: var(--md-sys-shape-corner-large);
+      overflow: hidden;
+      box-shadow: var(--md-elevation-1);
+      transition: box-shadow .25s, transform .25s;
+      cursor: pointer;
+      background-image: linear-gradient(rgba(139,26,74,.05),rgba(139,26,74,.05));
+    }
+    .article-card:hover {
+      box-shadow: var(--md-elevation-3);
+      transform: translateY(-2px);
+    }
+    .article-card__img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .article-card__body { padding: 16px 20px 20px; }
+    .article-card__tag {
+      display: inline-block;
+      font-size: .6875rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      padding: 3px 10px; border-radius: var(--md-sys-shape-corner-full);
+      margin-bottom: 10px;
+    }
+    .article-card__title {
+      font-size: 1rem; font-weight: 500; line-height: 1.4;
+      color: var(--md-sys-color-on-surface); margin-bottom: 8px;
+    }
+    .article-card__excerpt {
+      font-size: .875rem; color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.55; margin-bottom: 14px;
+    }
+    .article-card__meta {
+      font-size: .75rem; color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ── Contact Section ── */
+    .contact-section { padding: 64px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .contact-info__title {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: 1.75rem; font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+      margin-bottom: 10px;
+    }
+    .contact-info__body {
+      font-size: .9375rem;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 28px;
+    }
+    .contact-detail {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      font-size: .9375rem;
+      color: var(--md-sys-color-on-surface);
+    }
+    .contact-detail .material-symbols-outlined { color: var(--md-sys-color-primary); }
+    .contact-form {
+      background: var(--md-sys-color-surface);
+      border-radius: var(--md-sys-shape-corner-extra-large);
+      padding: 32px;
+      box-shadow: var(--md-elevation-1);
+      background-image: linear-gradient(rgba(139,26,74,.04),rgba(139,26,74,.04));
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .contact-form h3 {
+      font-size: 1.125rem; font-weight: 500;
+      color: var(--md-sys-color-on-surface); margin-bottom: 4px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contact-form md-outlined-text-field { width: 100%; }
+    .contact-form md-filled-button { align-self: flex-start; }
+    .success-msg {
+      display: none;
+      align-items: center; gap: 8px;
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      padding: 12px 16px; border-radius: var(--md-sys-shape-corner-medium);
+      font-size: .875rem; font-weight: 500;
+    }
+
+    /* ── Snackbar ── */
+    .snackbar {
+      position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
+      padding: 14px 20px; border-radius: var(--md-sys-shape-corner-extra-small);
+      font-size: .875rem; font-weight: 500;
+      box-shadow: var(--md-elevation-3);
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      white-space: nowrap; z-index: 300;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .snackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+    /* ── FAB ── */
+    .fab-container {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    }
+    md-fab {
+      --md-fab-container-color: var(--md-sys-color-primary-container);
+      --md-fab-icon-color: var(--md-sys-color-on-primary-container);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
+      padding: 56px 0 24px;
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer__logo {
+      font-family: 'Roboto Serif', Georgia, serif;
+      font-size: 1.25rem; font-style: italic; font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .footer__desc { font-size: .875rem; opacity: .65; max-width: 280px; margin-bottom: 20px; }
+    .footer__heading {
+      font-size: .75rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--md-sys-color-primary-container);
+      margin-bottom: 14px;
+    }
+    .footer__links { display: flex; flex-direction: column; gap: 10px; }
+    .footer__links a { font-size: .875rem; opacity: .65; transition: opacity .2s; }
+    .footer__links a:hover { opacity: 1; }
+    .footer__bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 24px; font-size: .75rem; opacity: .5;
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .app-bar__nav { display: none; }
+      .hamburger-btn { display: flex !important; }
+      .page-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; }
+      .img-grid { grid-template-columns: 1fr; }
+      .contact-form { padding: 20px; }
+      .hero__title { font-size: 2rem; }
+    }
+
+    /* Mobile drawer */
+    .mobile-drawer.open {
+      display: flex !important; flex-direction: column;
+      background: var(--md-sys-color-surface-container-low);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding: 12px 16px 16px;
+      gap: 4px;
+    }
+    .mobile-drawer .nav-link { display: block; }
+
+    /* MD component overrides */
+    md-filled-button {
+      --md-filled-button-container-color: var(--md-sys-color-primary);
+      --md-filled-button-label-text-color: var(--md-sys-color-on-primary);
+    }
+    md-outlined-button {
+      --md-outlined-button-label-text-color: var(--md-sys-color-primary);
+      --md-outlined-button-outline-color: var(--md-sys-color-outline);
+    }
+    md-tonal-button {
+      --md-tonal-button-container-color: var(--md-sys-color-secondary-container);
+      --md-tonal-button-label-text-color: var(--md-sys-color-on-secondary-container);
+    }
+    md-assist-chip {
+      --md-assist-chip-container-color: var(--md-sys-color-surface-container-low);
+      --md-assist-chip-outline-color: var(--md-sys-color-outline-variant);
+      --md-assist-chip-label-text-color: var(--md-sys-color-on-surface-variant);
+    }
+    md-filter-chip {
+      --md-filter-chip-selected-container-color: var(--md-sys-color-secondary-container);
+      --md-filter-chip-selected-label-text-color: var(--md-sys-color-on-secondary-container);
+      --md-filter-chip-label-text-color: var(--md-sys-color-on-surface-variant);
+      --md-filter-chip-outline-color: var(--md-sys-color-outline-variant);
+    }
+    md-icon-button {
+      --md-icon-button-icon-color: var(--md-sys-color-on-surface-variant);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Reading progress -->
+<md-linear-progress id="progress" value="0"></md-linear-progress>
+
+<!-- Top Banner -->
+<div class="top-banner">
+  <span class="material-symbols-outlined" style="font-size:15px">sparkle</span>
+  New post every Tuesday &amp; Friday — Subscribe to never miss a look
+  <span class="material-symbols-outlined" style="font-size:15px">sparkle</span>
+</div>
+
+<!-- Top App Bar -->
+<header class="app-bar">
+  <div class="container app-bar__inner">
+    <a href="#" class="app-bar__logo">Everyday with Isa</a>
+    <nav class="app-bar__nav">
+      <a href="#article" class="nav-link">Feature</a>
+      <a href="#more-articles" class="nav-link">More Stories</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <md-icon-button id="search-icon-btn" title="Search" aria-label="Search">
+        <span class="material-symbols-outlined">search</span>
+      </md-icon-button>
+      <md-filled-button href="#newsletter">
+        <span class="material-symbols-outlined" slot="icon">mail</span>
+        Subscribe
+      </md-filled-button>
+      <md-icon-button class="hamburger-btn" id="hamburger" style="display:none" aria-label="Menu">
+        <span class="material-symbols-outlined">menu</span>
+      </md-icon-button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#article" class="nav-link">Feature</a>
+    <a href="#more-articles" class="nav-link">More Stories</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="#newsletter" class="nav-link">Subscribe</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero__bg-img"></div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow">
+      <span class="material-symbols-outlined" style="font-size:14px">star</span>
+      New York Fashion Week — Special Coverage
+    </p>
+    <h1 class="hero__title">An Insider's Guide<br/>to NYFW</h1>
+    <p class="hero__subtitle">Everything you need to know before your first show — from scoring tickets to dressing the part.</p>
+    <div class="hero__actions">
+      <md-filled-button href="#article">
+        <span class="material-symbols-outlined" slot="icon">article</span>
+        Read the Full Story
+      </md-filled-button>
+      <md-outlined-button href="#more-articles">
+        <span class="material-symbols-outlined" slot="icon">grid_view</span>
+        More Stories
+      </md-outlined-button>
+    </div>
+    <div class="hero__meta">
+      <span>By <strong>Isabelle Rodriguez</strong></span>
+      <span class="dot"></span>
+      <span>March 31, 2026</span>
+      <span class="dot"></span>
+      <span class="material-symbols-outlined" style="font-size:14px">schedule</span>
+      <span>6 min read</span>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Row -->
+<div class="stats-row">
+  <div class="stats-row__inner">
+    <div class="stat-item">
+      <div class="stat-item__value">50+</div>
+      <div class="stat-item__label">Shows Attended</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__value">12K</div>
+      <div class="stat-item__label">Newsletter Readers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__value">8 yrs</div>
+      <div class="stat-item__label">Covering NYFW</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__value">100%</div>
+      <div class="stat-item__label">Honest Takes</div>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<main>
+  <div class="container">
+    <div class="page-layout">
+
+      <!-- Article -->
+      <article id="article">
+        <img
+          class="article__hero-img"
+          src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1200&q=80"
+          alt="Models walking the runway at New York Fashion Week"
+        />
+
+        <div class="article__chips">
+          <md-chip-set>
+            <md-assist-chip label="NYFW">
+              <span class="material-symbols-outlined" slot="icon">styler</span>
+            </md-assist-chip>
+            <md-assist-chip label="Style Guide">
+              <span class="material-symbols-outlined" slot="icon">book</span>
+            </md-assist-chip>
+            <md-assist-chip label="Beginner Friendly">
+              <span class="material-symbols-outlined" slot="icon">lightbulb</span>
+            </md-assist-chip>
+          </md-chip-set>
+        </div>
+
+        <h1 class="article__title">An Insider's Guide to New York Fashion Week</h1>
+
+        <div class="article__byline">
+          <span class="material-symbols-outlined" style="font-size:16px">person</span>
+          <span>Isabelle Rodriguez</span>
+          <span class="dot"></span>
+          <span class="material-symbols-outlined" style="font-size:16px">calendar_today</span>
+          <span>March 31, 2026</span>
+          <span class="dot"></span>
+          <span class="material-symbols-outlined" style="font-size:16px">schedule</span>
+          <span>6 min read</span>
+        </div>
+
+        <div class="article__body">
+          <p>NYFW can be both amazingly fun and incredibly overwhelming, especially if you've never attended before. Luckily, after eight seasons of covering the shows, I'm here to give you a true insider's guide and make your first runway experience a genuinely pleasurable one.</p>
+
+          <div class="pull-quote">
+            <p>"Fashion week isn't just about the clothes — it's about the energy, the community, and the stories being told on that runway."</p>
+          </div>
+
+          <h2>Getting Tickets &amp; Picking the Shows</h2>
+          <p>If you're lucky or well-connected you can score an invite at no cost. But I wasn't either of those things my first two seasons, so here's what I learned the hard way. Start by identifying which shows matter most to you — there are hundreds of events and you simply cannot do everything.</p>
+          <p>Make a prioritised schedule and — this is the big one — <strong>set a firm budget</strong>. If you spend the whole week worried about money, you won't enjoy a single moment.</p>
+
+          <div class="tips-card">
+            <div class="tips-card__title">
+              <span class="material-symbols-outlined">confirmation_number</span>
+              Ticket Tips at a Glance
+            </div>
+            <ul class="tips-list">
+              <li><span class="material-symbols-outlined">check_circle</span>Follow designers on Instagram — they occasionally release public tickets</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Check CFDA's official NYFW calendar for open-to-public events</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Reach out to PR agencies directly — politeness goes a long way</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Student press passes are available for fashion &amp; journalism students</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Attend the many free street-style and pop-up events around the shows</li>
+            </ul>
+          </div>
+
+          <h2>Dressing for the Shows</h2>
+          <p>Always be true to your own sense of style. If you dress for anyone other than yourself you'll be uncomfortable the entire time and it will show. Remember, NYFW is about expression — both the designers' and yours.</p>
+
+          <div class="img-grid">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Fashion week street style" />
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt="Getting ready for fashion week" />
+          </div>
+
+          <p>One non-negotiable: <strong>wear comfortable shoes</strong>. You will be on your feet for 10+ hours, walking between venues, standing in lines, and hustling between shows.</p>
+
+          <h2>Navigating the Venues</h2>
+          <p>The main hub is Spring Studios in Tribeca, but shows are scattered across the city. Download the NYFW app and screenshot your schedule — you'll have no time to squint at emails on the go. Build in at least 30 minutes between each show for travel.</p>
+
+          <div class="tips-card">
+            <div class="tips-card__title">
+              <span class="material-symbols-outlined">backpack</span>
+              Day-of Survival Kit
+            </div>
+            <ul class="tips-list">
+              <li><span class="material-symbols-outlined">check_circle</span>Portable charger — your phone will die faster than you expect</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Reusable tote for goodie bags, lookbooks, and press materials</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Snacks — show timing slips and you may not eat for hours</li>
+              <li><span class="material-symbols-outlined">check_circle</span>A small notebook for quick impressions of collections</li>
+              <li><span class="material-symbols-outlined">check_circle</span>Blister plasters, just in case</li>
+            </ul>
+          </div>
+
+          <h2>Making the Most of It</h2>
+          <p>NYFW is as much about the conversations in the lobby as it is about what happens on the runway. Introduce yourself to the person next to you. Talk to photographers. Follow up with the contacts you make. The fashion industry runs on relationships.</p>
+          <p>Most of all — absorb it. Put the phone down for a moment and just watch. The craft, the movement, the music. That's why we're all here.</p>
+        </div>
+
+        <!-- Share bar -->
+        <div class="share-row">
+          <span class="share-label">Share</span>
+          <md-assist-chip label="Copy Link" onclick="copyLink()">
+            <span class="material-symbols-outlined" slot="icon">link</span>
+          </md-assist-chip>
+          <md-assist-chip label="Twitter">
+            <span class="material-symbols-outlined" slot="icon">share</span>
+          </md-assist-chip>
+          <md-assist-chip label="Pinterest">
+            <span class="material-symbols-outlined" slot="icon">push_pin</span>
+          </md-assist-chip>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+
+        <!-- Author card -->
+        <div class="md-card md-card--elevated">
+          <div class="card-content author-card">
+            <img
+              class="author-card__avatar"
+              src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80"
+              alt="Isabelle Rodriguez"
+            />
+            <p class="author-card__name">Isabelle Rodriguez</p>
+            <p class="author-card__bio">NYC-based fashion writer covering runway, street style, and sustainable fashion since 2018.</p>
+            <div class="author-card__socials">
+              <md-icon-button title="Instagram"><span class="material-symbols-outlined">photo_camera</span></md-icon-button>
+              <md-icon-button title="Twitter"><span class="material-symbols-outlined">share</span></md-icon-button>
+              <md-icon-button title="Pinterest"><span class="material-symbols-outlined">push_pin</span></md-icon-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter card -->
+        <div class="md-card newsletter-card" id="newsletter">
+          <div class="card-content">
+            <span class="sidebar-heading">Newsletter</span>
+            <h3>Stay in the Loop</h3>
+            <p>Weekly style notes, show recaps, and early looks — straight to your inbox.</p>
+            <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+              <md-outlined-text-field label="First name" type="text"></md-outlined-text-field>
+              <md-outlined-text-field label="Email address" type="email" required></md-outlined-text-field>
+              <md-filled-button type="submit">
+                <span class="material-symbols-outlined" slot="icon">mail</span>
+                Subscribe Free
+              </md-filled-button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Related posts -->
+        <div class="md-card md-card--outlined">
+          <span class="sidebar-heading" style="padding-top:16px;display:block">Related Content</span>
+          <div class="related-item">
+            <img class="related-item__img"
+              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=200&q=80" alt="When Print Is Too Much" />
+            <div>
+              <p class="related-item__title">When Print Is Too Much</p>
+              <p class="related-item__date">March 24, 2026</p>
+            </div>
+          </div>
+          <div class="related-item">
+            <img class="related-item__img"
+              src="https://images.unsplash.com/photo-1594938298603-c8148c4b4d2e?w=200&q=80" alt="The Overalls Trend" />
+            <div>
+              <p class="related-item__title">The Overalls Trend</p>
+              <p class="related-item__date">March 17, 2026</p>
+            </div>
+          </div>
+          <div class="related-item">
+            <img class="related-item__img"
+              src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=200&q=80" alt="Fall's It Color: Blush" />
+            <div>
+              <p class="related-item__title">Fall's It Color: Blush</p>
+              <p class="related-item__date">March 10, 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topics -->
+        <div class="md-card md-card--filled">
+          <div class="topics-section">
+            <span class="sidebar-heading" style="padding-left:0">Explore Topics</span>
+            <md-chip-set style="flex-wrap:wrap">
+              <md-filter-chip label="NYFW"></md-filter-chip>
+              <md-filter-chip label="Street Style"></md-filter-chip>
+              <md-filter-chip label="Runway"></md-filter-chip>
+              <md-filter-chip label="Sustainable"></md-filter-chip>
+              <md-filter-chip label="Accessories"></md-filter-chip>
+              <md-filter-chip label="Beauty"></md-filter-chip>
+              <md-filter-chip label="Trends"></md-filter-chip>
+              <md-filter-chip label="Vintage"></md-filter-chip>
+            </md-chip-set>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- More Articles -->
+  <section class="more-section" id="more-articles"
+    style="background:var(--md-sys-color-surface-container-low)">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">More From the Blog</h2>
+        <md-text-button href="#">
+          View all
+          <span class="material-symbols-outlined" slot="trailing-icon">arrow_forward</span>
+        </md-text-button>
+      </div>
+      <div class="cards-grid">
+
+        <article class="article-card">
+          <img class="article-card__img"
+            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80"
+            alt="When Print Is Too Much" />
+          <div class="article-card__body">
+            <span class="article-card__tag">Print Trends</span>
+            <h3 class="article-card__title">When Print Is Too Much</h3>
+            <p class="article-card__excerpt">The fine line between bold pattern-mixing and a visual headache — and how to stay on the right side of it.</p>
+            <p class="article-card__meta">March 24, 2026 · 4 min read</p>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <img class="article-card__img"
+            src="https://images.unsplash.com/photo-1594938298603-c8148c4b4d2e?w=600&q=80"
+            alt="The Overalls Trend" />
+          <div class="article-card__body">
+            <span class="article-card__tag">Style</span>
+            <h3 class="article-card__title">The Overalls Trend</h3>
+            <p class="article-card__excerpt">Overalls are back — and they've grown up. Here's how to wear them in a way that feels current, not costumey.</p>
+            <p class="article-card__meta">March 17, 2026 · 3 min read</p>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <img class="article-card__img"
+            src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&q=80"
+            alt="Fall's It Color: Blush" />
+          <div class="article-card__body">
+            <span class="article-card__tag">Color</span>
+            <h3 class="article-card__title">Fall's It Color: Blush</h3>
+            <p class="article-card__excerpt">Blush is having a serious moment. We break down how to wear the season's softest shade without looking washed out.</p>
+            <p class="article-card__meta">March 10, 2026 · 5 min read</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-info__title">Get in Touch</h2>
+          <p class="contact-info__body">Have a collaboration idea, press inquiry, or just want to say hello? I'd love to hear from you.</p>
+          <div class="contact-detail">
+            <span class="material-symbols-outlined">mail</span>
+            <a href="mailto:isa@fashionblog.com">isa@fashionblog.com</a>
+          </div>
+          <div class="contact-detail">
+            <span class="material-symbols-outlined">call</span>
+            <a href="tel:+19175551098">917-555-1098</a>
+          </div>
+          <div class="contact-detail">
+            <span class="material-symbols-outlined">location_on</span>
+            <span>371 284th St, New York, NY 10001</span>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="handleContact(event)">
+          <h3>Send a Message</h3>
+          <div class="form-row">
+            <md-outlined-text-field label="Name" type="text" required></md-outlined-text-field>
+            <md-outlined-text-field label="Email" type="email" required></md-outlined-text-field>
+          </div>
+          <md-outlined-text-field label="Subject" type="text"></md-outlined-text-field>
+          <md-outlined-text-field label="Message" type="textarea" rows="4" required></md-outlined-text-field>
+          <md-filled-button type="submit">
+            <span class="material-symbols-outlined" slot="icon">send</span>
+            Send Message
+          </md-filled-button>
+          <div class="success-msg" id="cf-success">
+            <span class="material-symbols-outlined">check_circle</span>
+            Message sent! I'll get back to you within 48 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__logo">Everyday with Isa</p>
+        <p class="footer__desc">A New York fashion blog covering runway culture, personal style, and the people who make the industry move.</p>
+        <div style="display:flex;gap:4px">
+          <md-icon-button style="--md-icon-button-icon-color:rgba(255,255,255,.6)">
+            <span class="material-symbols-outlined">photo_camera</span>
+          </md-icon-button>
+          <md-icon-button style="--md-icon-button-icon-color:rgba(255,255,255,.6)">
+            <span class="material-symbols-outlined">share</span>
+          </md-icon-button>
+          <md-icon-button style="--md-icon-button-icon-color:rgba(255,255,255,.6)">
+            <span class="material-symbols-outlined">push_pin</span>
+          </md-icon-button>
+        </div>
+      </div>
+      <div>
+        <p class="footer__heading">Explore</p>
+        <ul class="footer__links">
+          <li><a href="#">NYFW Coverage</a></li>
+          <li><a href="#">Street Style</a></li>
+          <li><a href="#">Runway Reviews</a></li>
+          <li><a href="#">Style Guides</a></li>
+          <li><a href="#">Trend Reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__heading">About</p>
+        <ul class="footer__links">
+          <li><a href="#">About Isa</a></li>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Advertise</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__heading">Legal</p>
+        <ul class="footer__links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Everyday with Isa. All rights reserved.</span>
+      <span>Made with love in New York City</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB (back to top) -->
+<div class="fab-container">
+  <md-fab id="back-to-top" aria-label="Back to top" title="Back to top" style="display:none">
+    <span class="material-symbols-outlined" slot="icon">arrow_upward</span>
+  </md-fab>
+</div>
+
+<!-- Snackbar -->
+<div class="snackbar" id="snackbar">
+  <span class="material-symbols-outlined" id="snackbar-icon">check_circle</span>
+  <span id="snackbar-msg">Done</span>
+</div>
+
+<script>
+  // Mobile hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-drawer').classList.toggle('open');
+  });
+
+  // Reading progress
+  const bar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const d = document.documentElement;
+    const pct = window.scrollY / (d.scrollHeight - d.clientHeight);
+    bar.value = pct;
+    // FAB
+    const fab = document.getElementById('back-to-top');
+    fab.style.display = window.scrollY > 400 ? 'block' : 'none';
+  });
+
+  // Back to top
+  document.getElementById('back-to-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Snackbar helper
+  function showSnackbar(msg, icon = 'check_circle') {
+    const sb = document.getElementById('snackbar');
+    document.getElementById('snackbar-msg').textContent = msg;
+    document.getElementById('snackbar-icon').textContent = icon;
+    sb.classList.add('show');
+    setTimeout(() => sb.classList.remove('show'), 3200);
+  }
+
+  // Copy link
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => showSnackbar('Link copied to clipboard!', 'link'));
+  }
+
+  // Contact form
+  function handleContact(e) {
+    e.preventDefault();
+    const msg = document.getElementById('cf-success');
+    msg.style.display = 'flex';
+    e.target.reset();
+    showSnackbar('Message sent successfully!', 'send');
+    setTimeout(() => msg.style.display = 'none', 5000);
+  }
+
+  // Newsletter
+  function handleSubscribe(e) {
+    e.preventDefault();
+    showSnackbar('Subscribed! Check your inbox for a confirmation.', 'mail');
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
